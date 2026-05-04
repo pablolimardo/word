@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primeros pasos en Word · Informática Aplicada 2° 2°</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#fff;
+  --dk:#0f172a;--muted:#64748b;--border:#e2e8f0;--txt:#1e293b;
+  --bl:#1d4ed8;--bl2:#1e3a8a;--bl3:#dbeafe;--bl4:#eff6ff;
+  --gr:#15803d;--gr2:#14532d;--gr3:#dcfce7;--gr4:#f0fdf4;
+  --am:#b45309;--am2:#78350f;--am3:#fef3c7;--am4:#fffbeb;
+  --re:#b91c1c;--re3:#fee2e2;
+  --op:#7c3aed;--op3:#ede9fe;--op4:#faf5ff;
+  --mo:#0e7490;--mo3:#cffafe;--mo4:#f0fdff;
+  --mono:"IBM Plex Mono",monospace;--sans:"Plus Jakarta Sans",sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0a0f1a;--bg2:#0f172a;--card:#111827;
+  --dk:#f1f5f9;--muted:#64748b;--border:#1e293b;--txt:#cbd5e1;
+  --bl:#60a5fa;--bl2:#3b82f6;--bl3:#1e3a5f;--bl4:#0f1f40;
+  --gr:#4ade80;--gr2:#16a87e;--gr3:#062414;--gr4:#041008;
+  --am:#f0a030;--am2:#d4820a;--am3:#2a1a06;--am4:#1c1208;
+  --re:#fca5a5;--re3:#1f0a0a;
+  --op:#c4b5fd;--op3:#2e1065;--op4:#1a0a3a;
+  --mo:#22d3ee;--mo3:#0a3040;--mo4:#061820;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);background:var(--bg);color:var(--txt);font-size:16px;line-height:1.7;overflow-x:hidden;}
+.topbar{position:sticky;top:0;z-index:300;background:var(--card);border-bottom:2px solid var(--border);display:flex;justify-content:space-between;align-items:center;padding:8px 16px;gap:8px;}
+.tb-brand{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tb-brand b{color:var(--dk);}
+.tb-acts{display:flex;gap:6px;flex-shrink:0;}
+.tbtn{background:var(--bg2);border:1.5px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:20px;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tbtn:hover{border-color:var(--bl);color:var(--bl);}
+.hero{background:var(--bl2);padding:44px 16px 36px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(255,255,255,.06);pointer-events:none;}
+.hero-in{max-width:900px;margin:0 auto;position:relative;z-index:2;}
+.hero-eye{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.eye-dot{width:6px;height:6px;border-radius:50%;background:#60a5fa;box-shadow:0 0 8px #60a5fa;animation:pulse 2s ease infinite;flex-shrink:0;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(22px,5vw,40px);font-weight:800;color:#fff;line-height:1.05;margin-bottom:10px;}
+.h-hl{color:#93c5fd;}
+.hero-desc{color:rgba(255,255,255,.5);font-size:14px;max-width:560px;margin-bottom:20px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;}
+.badge{font-family:var(--mono);font-size:11px;padding:4px 12px;border-radius:12px;}
+.badge-bl{background:rgba(147,197,253,.15);border:1px solid rgba(147,197,253,.35);color:#93c5fd;}
+.badge-am{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#fbbf24;}
+.badge-gr{background:rgba(134,239,172,.1);border:1px solid rgba(134,239,172,.25);color:#86efac;}
+nav{background:var(--card);border-bottom:2px solid var(--border);position:sticky;top:45px;z-index:90;}
+.nav-in{max-width:900px;margin:0 auto;display:flex;overflow-x:auto;padding:0 12px;}
+.nav-in::-webkit-scrollbar{height:0;}
+.nb{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:10px 12px;border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .2s;}
+.nb:hover,.nb.on{color:var(--bl);border-bottom-color:var(--bl);}
+main{max-width:900px;margin:0 auto;padding:32px 16px 80px;}
+section{margin-bottom:60px;}
+.s-eye{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--bl);margin-bottom:8px;}
+.s-h2{font-size:clamp(18px,3vw,26px);font-weight:800;color:var(--dk);margin-bottom:6px;}
+.divider{height:2px;background:linear-gradient(90deg,var(--bl),transparent);border-radius:2px;margin-bottom:20px;}
+
+/* ROL BANNER */
+.rol-banner{border-radius:12px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.rol-op{background:var(--bl2);border:2px solid #3b82f6;}
+.rol-guia{background:#065f46;border:2px solid #10b981;}
+.rol-ambos{background:#4c1d95;border:2px solid #8b5cf6;}
+.rol-recreo{background:var(--am2);border:2px solid #f59e0b;}
+.rol-ico{font-size:24px;flex-shrink:0;}
+.rol-tit{font-size:16px;font-weight:800;color:#fff;}
+.rol-sub{font-size:13px;color:rgba(255,255,255,.65);font-family:var(--mono);}
+
+/* CARDS */
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.card-bl{border-left:4px solid var(--bl2);}
+.card-gr{border-left:4px solid var(--gr);}
+.card-am{border-left:4px solid var(--am);}
+
+/* TABLAS */
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+.tbl th{background:var(--bl2);color:#fff;padding:8px 13px;font-family:var(--mono);font-size:12px;text-align:left;}
+.tbl td{padding:8px 13px;border-bottom:1px solid var(--border);vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:nth-child(even) td{background:var(--bg2);}
+
+/* MISIONES */
+.mision{background:var(--card);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.mision-hdr{display:flex;align-items:center;gap:0;border-bottom:1.5px solid var(--border);}
+.mision-num{display:flex;align-items:center;justify-content:center;width:52px;height:52px;background:var(--bl2);color:#fff;font-family:var(--mono);font-size:18px;font-weight:800;flex-shrink:0;}
+.mision-meta{padding:10px 14px;flex:1;}
+.mision-tag{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.mision-tit{font-size:14px;font-weight:700;color:var(--dk);}
+.mision-body{padding:16px 20px;}
+.paso{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;font-size:15px;}
+.paso:last-child{margin-bottom:0;}
+.paso-n{display:flex;align-items:center;justify-content:center;width:24px;height:24px;min-width:24px;border-radius:50%;background:var(--bl2);color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;margin-top:2px;}
+.paso-n.gr{background:var(--gr);}
+.paso p{flex:1;}
+
+/* ATAJO */
+.atj{display:inline-block;background:var(--bg2);border:1.5px solid var(--border);border-bottom:3px solid var(--border);border-radius:5px;padding:1px 8px;font-family:var(--mono);font-size:12px;color:var(--dk);white-space:nowrap;}
+
+/* NOTAS */
+.nota{background:var(--am4);border-left:4px solid var(--am);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:14px;line-height:1.6;}
+.nota b{color:var(--am2);}
+.tip{background:var(--gr4);border-left:4px solid var(--gr2);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:13px;color:var(--gr2);line-height:1.6;}
+.alerta{background:var(--re3);border-left:4px solid var(--re);border-radius:0 8px 8px 0;padding:10px 14px;margin:12px 0;font-size:14px;line-height:1.6;color:var(--re);}
+.alerta b{color:var(--re);}
+
+/* GLOSARIO */
+.glos-item{border-bottom:1px solid var(--border);padding:12px 0;}
+.glos-item:last-child{border-bottom:none;}
+.glos-term{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--bl2);margin-bottom:4px;}
+.glos-def{font-size:14px;color:var(--muted);}
+.glos-ej{font-family:var(--mono);font-size:12px;color:var(--gr2);margin-top:4px;}
+
+/* ESPECIALIDADES */
+.espec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+@media(max-width:500px){.espec-grid{grid-template-columns:1fr;}}
+.espec-card{border-radius:10px;padding:14px 16px;border:1.5px solid;}
+.espec-acpi{background:var(--bl4);border-color:var(--bl3);}
+.espec-mmo{background:var(--op4);border-color:var(--op3);}
+.espec-ico{font-size:20px;margin-bottom:6px;}
+.espec-tit{font-size:13px;font-weight:700;margin-bottom:6px;}
+.espec-acpi .espec-tit{color:var(--bl2);}
+.espec-mmo .espec-tit{color:var(--op);}
+.espec-p{font-size:13px;color:var(--muted);}
+
+/* CHECKLIST */
+.chk-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.chk-row:last-child{border-bottom:none;}
+.chk-row input{width:17px;height:17px;margin-top:2px;accent-color:var(--bl2);flex-shrink:0;}
+
+/* RECREO */
+.recreo-box{background:var(--am4);border:2px dashed var(--am);border-radius:12px;padding:20px 24px;text-align:center;margin:32px 0;}
+.recreo-box .r-ico{font-size:36px;margin-bottom:10px;}
+.recreo-box h3{font-size:18px;font-weight:800;color:var(--am2);margin-bottom:6px;}
+.recreo-box p{font-size:14px;color:var(--am2);}
+
+footer{text-align:center;padding:24px;border-top:1.5px solid var(--border);color:var(--muted);font-family:var(--mono);font-size:11px;background:var(--bg2);}
+footer b{color:var(--dk);}
+@media(max-width:640px){h1{font-size:22px;}main{padding:22px 13px 60px;}nav{top:44px;}.nb{font-size:9px;padding:9px 8px;}}
+@media(min-width:641px){.hero{padding:48px 24px 38px;}main{padding:36px 24px 90px;}}
+@media print{
+  @page{size:A4;margin:1.5cm;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:#fff!important;color:#000!important;font-size:10pt;}
+  .topbar,nav,.tbtn{display:none!important;}
+  .hero{background:#1e3a8a!important;padding:10pt 0 8pt!important;}
+  h1{color:#fff!important;font-size:16pt;}.h-hl{color:#93c5fd!important;}
+  .hero-desc,.hero-eye,.hero-meta{display:none!important;}
+  section{break-inside:avoid;margin-bottom:20pt;}
+  .mision{break-inside:avoid;}
+  .rol-banner{background:#333!important;}
+  .recreo-box{border:2pt dashed #999!important;background:#fff8e6!important;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="tb-brand">Esc. Industrial N&deg;9 &middot; <b>Inform&aacute;tica Aplicada &middot; 2&deg; 2&deg; &middot; 2026</b></div>
+  <div class="tb-acts">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()">&#9790; Oscuro</button>
+    <button class="tbtn" onclick="window.print()">&#128424; Imprimir / PDF</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-eye"><span class="eye-dot"></span>Ciclo B&aacute;sico Com&uacute;n &middot; 2&deg; A&ntilde;o &middot; 2&deg; Trimestre &middot; 2026</div>
+    <h1>Primeros pasos en <span class="h-hl">Word</span></h1>
+    <p class="hero-desc">Ap&eacute;ndice pr&aacute;ctico de la Gu&iacute;a de Inform&aacute;tica Aplicada. Dos horas, una notebook, dos roles. Al terminar ten&eacute;s un documento real guardado.</p>
+    <div class="hero-meta">
+      <span class="badge badge-bl">Procesador de texto</span>
+      <span class="badge badge-bl">Formato b&aacute;sico</span>
+      <span class="badge badge-bl">Guardar y compartir</span>
+      <span class="badge badge-gr">1 notebook cada 2 alumnos</span>
+      <span class="badge badge-am">2 horas c&aacute;tedra</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-in">
+    <button class="nb on" data-sec="roles" onclick="ir('roles')">Los roles</button>
+    <button class="nb" data-sec="h1" onclick="ir('h1')">Hora 1</button>
+    <button class="nb" data-sec="recreo" onclick="ir('recreo')">Recreo</button>
+    <button class="nb" data-sec="h2" onclick="ir('h2')">Hora 2</button>
+    <button class="nb" data-sec="entrega" onclick="ir('entrega')">Entrega</button>
+    <button class="nb" data-sec="glosario" onclick="ir('glosario')">Glosario</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ LOS ROLES ════════════════════════════════════════════ -->
+<section id="roles">
+  <div class="s-eye">// Una notebook, dos personas</div>
+  <h2 class="s-h2">C&oacute;mo trabajamos hoy</h2>
+  <div class="divider"></div>
+
+  <div class="card card-bl" style="margin-bottom:20px;">
+    <p style="font-size:16px;line-height:1.8;margin-bottom:10px;">
+      Como hay una notebook cada dos alumnos, <strong>cada uno tiene un rol distinto</strong>.
+      Los roles se intercambian en el recreo. Al final de la clase, los dos van a haber tocado el teclado
+      y los dos van a tener el trabajo completo en su cuenta de Google.
+    </p>
+    <p style="font-size:15px;color:var(--muted);">
+      El trabajo en roles no es una desventaja &mdash; en la industria y la construcci&oacute;n se trabaja
+      as&iacute; todo el tiempo: uno opera, el otro revisa y guía.
+    </p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div class="rol-banner rol-op">
+      <div class="rol-ico">&#128187;</div>
+      <div>
+        <div class="rol-tit">&#x1F7E6; Operador</div>
+        <div class="rol-sub">Hora 1 &mdash; escribe en la notebook</div>
+      </div>
+    </div>
+    <div class="rol-banner rol-guia">
+      <div class="rol-ico">&#128214;</div>
+      <div>
+        <div class="rol-tit">&#x1F7E2; Gu&iacute;a</div>
+        <div class="rol-sub">Hora 1 &mdash; lee las misiones y completa en el cuaderno</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nota">
+    <b>En el recreo se intercambian los roles.</b> Quien fue Operador en Hora 1 pasa a ser Gu&iacute;a en Hora 2, y viceversa.
+    Al final, cada uno env&iacute;a el documento al profe desde <em>su propia cuenta</em> de Gmail.
+  </div>
+
+  <table class="tbl" style="margin-top:16px;">
+    <thead><tr><th>&#x1F7E6; Operador &mdash; qué hace</th><th>&#x1F7E2; Guía &mdash; qué hace</th></tr></thead>
+    <tbody>
+      <tr><td>Escribe, hace clic, aplica formato</td><td>Lee cada paso de esta gu&iacute;a en voz alta</td></tr>
+      <tr><td>Pregunta si no entiende el paso</td><td>Anota los t&eacute;rminos nuevos del glosario en el cuaderno</td></tr>
+      <tr><td>No se apura &mdash; hace las cosas con cuidado</td><td>Avisa si hay un error antes de que sea tarde</td></tr>
+      <tr><td>Cuenta al Gu&iacute;a lo que est&aacute; viendo en pantalla</td><td>Copia el documento en su cuaderno (t&iacute;tulos y estructura)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═══ HORA 1 ════════════════════════════════════════════════ -->
+<section id="h1">
+  <div class="rol-banner rol-op">
+    <div class="rol-ico">&#128187;</div>
+    <div>
+      <div class="rol-tit">HORA 1 &mdash; 40 minutos</div>
+      <div class="rol-sub">Operador en la notebook &middot; Gu&iacute;a lee y anota en el cuaderno</div>
+    </div>
+  </div>
+
+  <!-- MISIÓN 1 -->
+  <div class="mision">
+    <div class="mision-hdr">
+      <div class="mision-num">1</div>
+      <div class="mision-meta">
+        <div class="mision-tag">&#128203; Abrir Word &middot; 5 min</div>
+        <div class="mision-tit">Abrir el programa y conocer la interfaz</div>
+      </div>
+    </div>
+    <div class="mision-body">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+        <strong>Gu&iacute;a:</strong> lee cada paso en voz alta mientras el Operador lo ejecuta.
+      </p>
+      <div class="paso"><div class="paso-n">1</div><p>Presion&aacute; la tecla de Windows (o el men&uacute; de aplicaciones en Linux) y busca <strong>Word</strong> o <strong>LibreOffice Writer</strong>. Abrilo.</p></div>
+      <div class="paso"><div class="paso-n">2</div><p>Elegí <strong>"Documento en blanco"</strong>. Si pide guardar algo anterior, hacé clic en <strong>"No guardar"</strong>.</p></div>
+      <div class="paso"><div class="paso-n">3</div><p>Mirá la pantalla: identificá la <strong>Barra de herramientas</strong> (arriba), el <strong>&aacute;rea de texto</strong> (el "papel") y la <strong>Barra de estado</strong> (abajo). El Gu&iacute;a anota estos tres t&eacute;rminos en el glosario del cuaderno.</p></div>
+
+      <div class="espec-grid" style="margin-top:10px;">
+        <div class="espec-card espec-acpi">
+          <div class="espec-ico">&#9889;</div>
+          <div class="espec-tit">ACPI &mdash; c&oacute;mo lo vas a usar</div>
+          <p class="espec-p">Vas a escribir memorias descriptivas de tus proyectos: qu&eacute; hace el programa, c&oacute;mo funciona el circuito, qu&eacute; sensores us&aacute;s.</p>
+        </div>
+        <div class="espec-card espec-mmo">
+          <div class="espec-ico">&#127968;</div>
+          <div class="espec-tit">MMO &mdash; c&oacute;mo lo vas a usar</div>
+          <p class="espec-p">Vas a redactar memorias descriptivas de obra: materiales, medidas, pasos constructivos. Es el documento que acompa&ntilde;a cada plano.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISIÓN 2 -->
+  <div class="mision">
+    <div class="mision-hdr">
+      <div class="mision-num">2</div>
+      <div class="mision-meta">
+        <div class="mision-tag">&#9998; Formato b&aacute;sico &middot; 15 min</div>
+        <div class="mision-tit">Escribir y formatear un texto con t&iacute;tulos</div>
+      </div>
+    </div>
+    <div class="mision-body">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+        El Operador escribe el siguiente texto <strong>exactamente como aparece</strong>,
+        aplicando el formato indicado. El Gu&iacute;a copia la estructura en su cuaderno.
+      </p>
+
+      <div class="card card-am" style="margin-bottom:14px;">
+        <p style="font-size:13px;font-weight:700;color:var(--am2);margin-bottom:10px;">&#128221; Texto a escribir &mdash; cop&iacute;alo en Word con el formato indicado</p>
+        <div style="background:var(--bg2);border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.9;">
+          <p style="font-size:18px;font-weight:700;text-align:center;margin-bottom:8px;">Escuela Industrial N&deg;9 "15 de Noviembre"</p>
+          <p style="font-size:14px;text-align:center;color:var(--muted);margin-bottom:16px;">Inform&aacute;tica Aplicada &middot; 2&deg; 2&deg; &middot; 2026</p>
+          <p style="font-size:16px;font-weight:700;margin-bottom:6px;">1. Qu&eacute; aprend&iacute; con el correo electr&oacute;nico</p>
+          <p style="margin-bottom:14px;">La clase pasada aprendimos a usar Gmail. El correo electr&oacute;nico nos permite enviar mensajes y archivos a cualquier persona en el mundo de forma instant&aacute;nea. Es una herramienta fundamental tanto en la vida escolar como en el trabajo profesional.</p>
+          <p style="font-size:16px;font-weight:700;margin-bottom:6px;">2. Qu&eacute; hace un procesador de texto</p>
+          <p style="margin-bottom:14px;">Un procesador de texto es un programa que permite escribir, editar y dar formato a documentos. Word y LibreOffice Writer son los m&aacute;s usados en el &aacute;mbito escolar e industrial.</p>
+          <p style="font-size:16px;font-weight:700;margin-bottom:6px;">3. Mi especialidad elegida</p>
+          <p>[Escribir ac&aacute; en 2 o 3 oraciones por qu&eacute; te interesa la especialidad que vas a elegir el a&ntilde;o que viene]</p>
+        </div>
+      </div>
+
+      <p style="font-size:14px;font-weight:700;margin-bottom:10px;">Formato a aplicar &mdash; en orden:</p>
+      <div class="paso"><div class="paso-n">1</div><p>Selecci&oacute;n total: <span class="atj">Ctrl + A</span> &rarr; cambi&aacute; la fuente a <strong>Arial</strong>, tama&ntilde;o <strong>12</strong>.</p></div>
+      <div class="paso"><div class="paso-n">2</div><p>Selecci&oacute;n del t&iacute;tulo principal (primera l&iacute;nea) &rarr; <span class="atj">Negrita</span> <span class="atj">Ctrl+B</span>, tama&ntilde;o <strong>16</strong>, <strong>centrado</strong> <span class="atj">Ctrl+E</span>.</p></div>
+      <div class="paso"><div class="paso-n">3</div><p>Selecci&oacute;n del subt&iacute;tulo (segunda l&iacute;nea) &rarr; <span class="atj">Cursiva</span> <span class="atj">Ctrl+I</span>, centrado.</p></div>
+      <div class="paso"><div class="paso-n">4</div><p>Selecci&oacute;n de cada t&iacute;tulo numerado (1., 2., 3.) &rarr; <span class="atj">Negrita</span>, tama&ntilde;o <strong>14</strong>.</p></div>
+      <div class="paso"><div class="paso-n">5</div><p>Secci&oacute;n 3 &rarr; borr&aacute; el texto entre corchetes y escrib&iacute; de verdad la respuesta del Operador.</p></div>
+
+      <div class="tip" style="margin-top:12px;">
+        &#128161; Para seleccionar una l&iacute;nea entera: hac&eacute; <strong>triple clic</strong> sobre ella. Para seleccionar varias l&iacute;neas: clic al inicio y arrastr&aacute; hasta el final.
+      </div>
+    </div>
+  </div>
+
+  <!-- MISIÓN 3 -->
+  <div class="mision">
+    <div class="mision-hdr">
+      <div class="mision-num">3</div>
+      <div class="mision-meta">
+        <div class="mision-tag">&#128190; Guardar &middot; 10 min</div>
+        <div class="mision-tit">Guardar el archivo con nombre correcto</div>
+      </div>
+    </div>
+    <div class="mision-body">
+      <div class="paso"><div class="paso-n">1</div><p><span class="atj">Ctrl + S</span> (o <strong>Archivo &rarr; Guardar como</strong>). Si es la primera vez, abre el cuadro de guardado.</p></div>
+      <div class="paso"><div class="paso-n">2</div><p>En el nombre del archivo escribi&aacute;: <strong><code>TP_Word_APELLIDO.docx</code></strong> (reemplaz&aacute; APELLIDO con tu apellido real, sin tildes ni espacios).</p></div>
+      <div class="paso"><div class="paso-n">3</div><p>Elegí guardar en la carpeta <strong>Documentos</strong> (o cre&aacute; la carpeta <code>Escuela_2026 / Informatica</code> si ya la ten&eacute;s).</p></div>
+      <div class="paso"><div class="paso-n">4</div><p>Hac&eacute; clic en <strong>Guardar</strong>. Verific&aacute; que el t&iacute;tulo de la ventana cambi&oacute; y muestra el nombre del archivo.</p></div>
+      <div class="paso"><div class="paso-n">5</div><p>Volvé a presionar <span class="atj">Ctrl + S</span>. A partir de ahora, hacé esto cada 5 minutos. El documento no se guarda solo.</p></div>
+
+      <div class="alerta" style="margin-top:10px;">
+        <b>&#9888; Regla de la clase:</b> cada vez que termines una misión, presioná <span class="atj">Ctrl + S</span>. Si la computadora se cierra sin guardar, perdés todo lo que hiciste desde el último guardado.
+      </div>
+
+      <table class="tbl" style="margin-top:14px;">
+        <thead><tr><th>Nombre correcto</th><th>Nombre incorrecto</th><th>Por qu&eacute;</th></tr></thead>
+        <tbody>
+          <tr><td><code>TP_Word_GARCIA.docx</code></td><td><code>documento1.docx</code></td><td>Sin nombre no sab&eacute;s de qu&eacute; es</td></tr>
+          <tr><td><code>TP_Word_GARCIA.docx</code></td><td><code>TP Word García.docx</code></td><td>Los espacios dan problemas en algunos sistemas</td></tr>
+          <tr><td><code>TP_Word_GARCIA.docx</code></td><td><code>tp word garcia</code></td><td>Sin extensi&oacute;n, sin ma&yuml;usculas para identificarlo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MISIÓN 4 -->
+  <div class="mision">
+    <div class="mision-hdr">
+      <div class="mision-num">4</div>
+      <div class="mision-meta">
+        <div class="mision-tag">&#128203; Tabla e imagen &middot; 10 min</div>
+        <div class="mision-tit">Insertar una tabla y revisar el documento</div>
+      </div>
+    </div>
+    <div class="mision-body">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+        Al final del documento agreg&aacute; un cuarto t&iacute;tulo numerado: <strong>"4. Atajos que aprend&iacute; hoy"</strong>.
+        Debajo insert&aacute; esta tabla:
+      </p>
+      <div class="paso"><div class="paso-n">1</div><p>Men&uacute; <strong>Insertar &rarr; Tabla &rarr; 3 columnas &times; 6 filas</strong>.</p></div>
+      <div class="paso"><div class="paso-n">2</div><p>Complet&aacute; la tabla con los atajos que usaron en la clase:</p></div>
+
+      <table class="tbl" style="margin:10px 0;">
+        <thead><tr><th>Atajo</th><th>Qu&eacute; hace</th><th>Lo us&eacute; en&hellip;</th></tr></thead>
+        <tbody>
+          <tr><td>Ctrl + B</td><td>Negrita</td><td>T&iacute;tulos</td></tr>
+          <tr><td>Ctrl + I</td><td>Cursiva</td><td>Subt&iacute;tulo</td></tr>
+          <tr><td>Ctrl + E</td><td>Centrar texto</td><td>Encabezado</td></tr>
+          <tr><td>Ctrl + S</td><td>Guardar</td><td>Cada 5 minutos</td></tr>
+          <tr><td>Ctrl + Z</td><td>Deshacer</td><td>Cuando me equivoqu&eacute;</td></tr>
+        </tbody>
+      </table>
+
+      <div class="paso" style="margin-top:10px;"><div class="paso-n">3</div><p>Presion&aacute; <span class="atj">Ctrl + S</span> para guardar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RECREO ════════════════════════════════════════════════ -->
+<div class="recreo-box" id="recreo">
+  <div class="r-ico">&#9749;</div>
+  <h3>RECREO &mdash; 10 minutos</h3>
+  <p style="margin-bottom:10px;font-weight:700;">Antes de levantarte: <strong>Ctrl + S</strong> y dej&aacute; el archivo abierto.</p>
+  <p>&#128260; <strong>Los roles se intercambian ahora.</strong><br>
+  Quien fue Operador pasa a ser Gu&iacute;a. Quien fue Gu&iacute;a pasa a ser Operador.<br>
+  El nuevo Operador se sienta, revisa lo que hizo el anterior y contin&uacute;a.</p>
+</div>
+
+<!-- ═══ HORA 2 ════════════════════════════════════════════════ -->
+<section id="h2">
+  <div class="rol-banner rol-guia" style="background:#065f46;">
+    <div class="rol-ico">&#128187;</div>
+    <div>
+      <div class="rol-tit">HORA 2 &mdash; 40 minutos</div>
+      <div class="rol-sub">Roles intercambiados &middot; Nuevo Operador, nuevo Gu&iacute;a</div>
+    </div>
+  </div>
+
+  <!-- MISIÓN 5 -->
+  <div class="mision">
+    <div class="mision-hdr">
+      <div class="mision-num">5</div>
+      <div class="mision-meta">
+        <div class="mision-tag">&#9998; Completar el documento &middot; 15 min</div>
+        <div class="mision-tit">El nuevo Operador agrega su secci&oacute;n al documento</div>
+      </div>
+    </div>
+    <div class="mision-body">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+        El documento tiene 4 secciones del primer Operador. Ahora el nuevo Operador agrega las suyas.
+      </p>
+      <div class="paso"><div class="paso-n">1</div><p>And&aacute; al final del documento (at&aacute;jo: <span class="atj">Ctrl + End</span>).</p></div>
+      <div class="paso"><div class="paso-n">2</div><p>Presion&aacute; <span class="atj">Enter</span> dos veces para dejar espacio y agreg&aacute; una l&iacute;nea separadora: men&uacute; <strong>Insertar &rarr; Regla horizontal</strong> (o escribí tres guiones y Enter en Word: <code>---</code> + Enter).</p></div>
+      <div class="paso"><div class="paso-n">3</div><p>Escribi&aacute; el t&iacute;tulo: <strong>"Segunda parte &mdash; [Tu nombre y apellido]"</strong>, formatealo en negrita tama&ntilde;o 14.</p></div>
+      <div class="paso"><div class="paso-n">4</div><p>Escribi&aacute; <strong>dos o tres p&aacute;rrafos</strong> respondiendo a mano libre:<br>
+        &rarr; &iquest;Cu&aacute;l fue lo m&aacute;s dif&iacute;cil de usar Gmail la clase pasada?<br>
+        &rarr; &iquest;Para qu&eacute; pens&aacute;s que te va a servir saber usar Word en 3&deg;?
+      </p></div>
+      <div class="paso"><div class="paso-n">5</div><p>Aplicar formato: fuente Arial 12, p&aacute;rrafos alineados con <span class="atj">Ctrl + J</span> (justificado).</p></div>
+      <div class="paso"><div class="paso-n">6</div><p><span class="atj">Ctrl + S</span> para guardar.</p></div>
+    </div>
+  </div>
+
+  <!-- MISIÓN 6 -->
+  <div class="mision">
+    <div class="mision-hdr">
+      <div class="mision-num">6</div>
+      <div class="mision-meta">
+        <div class="mision-tag">&#9639; Configurar p&aacute;gina &middot; 10 min</div>
+        <div class="mision-tit">Dejar el documento con el formato de entrega correcto</div>
+      </div>
+    </div>
+    <div class="mision-body">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+        Todo trabajo pr&aacute;ctico de la materia tiene que tener esta configuraci&oacute;n antes de entregarse.
+        Es la misma que figura en la gu&iacute;a del sitio web.
+      </p>
+
+      <table class="tbl" style="margin-bottom:14px;">
+        <thead><tr><th>Elemento</th><th>Valor</th><th>D&oacute;nde configurarlo</th></tr></thead>
+        <tbody>
+          <tr><td>Tama&ntilde;o de p&aacute;gina</td><td>A4</td><td>Dise&ntilde;o de p&aacute;gina &rarr; Tama&ntilde;o &rarr; A4</td></tr>
+          <tr><td>M&aacute;rgenes</td><td>2.5 cm todos los lados</td><td>Dise&ntilde;o de p&aacute;gina &rarr; M&aacute;rgenes &rarr; Normal</td></tr>
+          <tr><td>Fuente cuerpo</td><td>Arial, 12 pt</td><td>Seleccionar todo (<span class="atj">Ctrl+A</span>) &rarr; cambiar fuente</td></tr>
+          <tr><td>Interlineado</td><td>1.5</td><td>Formato &rarr; P&aacute;rrafo &rarr; Interlineado &rarr; 1.5</td></tr>
+        </tbody>
+      </table>
+
+      <div class="paso"><div class="paso-n">1</div><p>Configur&aacute; las cuatro opciones de la tabla de arriba.</p></div>
+      <div class="paso"><div class="paso-n">2</div><p>Vista previa: <strong>Archivo &rarr; Imprimir</strong> (no imprimas, solo mir&aacute; c&oacute;mo queda). &iquest;Entra todo en una p&aacute;gina? Si no entra, es normal.</p></div>
+      <div class="paso"><div class="paso-n">3</div><p><span class="atj">Ctrl + S</span> para guardar.</p></div>
+    </div>
+  </div>
+
+  <!-- MISIÓN 7 -->
+  <div class="mision">
+    <div class="mision-hdr">
+      <div class="mision-num">7</div>
+      <div class="mision-meta">
+        <div class="mision-tag">&#128231; Enviar &middot; 10 min &middot; Ambos</div>
+        <div class="mision-tit">Cada uno env&iacute;a el documento al profe desde su cuenta</div>
+      </div>
+    </div>
+    <div class="mision-body">
+      <div class="rol-banner rol-ambos" style="margin-bottom:14px;padding:10px 14px;">
+        <div class="rol-ico" style="font-size:18px;">&#128101;</div>
+        <div>
+          <div class="rol-tit" style="font-size:14px;">Los dos hacen esto &mdash; primero uno, despu&eacute;s el otro</div>
+          <div class="rol-sub" style="font-size:11px;">Primero el Operador de Hora 2. Despu&eacute;s el Operador de Hora 1.</div>
+        </div>
+      </div>
+
+      <div class="paso"><div class="paso-n">1</div><p>Abri&aacute; <strong>Gmail</strong> en el navegador e ingres&aacute; con <em>tu propia cuenta</em> (la que ya sab&eacute;s usar de la clase pasada).</p></div>
+      <div class="paso"><div class="paso-n">2</div><p>Hac&eacute; clic en <strong>"Redactar"</strong> (el bot&oacute;n grande con el l&aacute;piz).</p></div>
+      <div class="paso"><div class="paso-n">3</div><p>En el campo <strong>"Para"</strong> escribi&aacute; la direcci&oacute;n del profe: <strong>plimardo@gmail.com</strong></p></div>
+      <div class="paso"><div class="paso-n">4</div><p>En el campo <strong>"Asunto"</strong> escribi&aacute;: <code>TP Word &mdash; 2°2° &mdash; Tu Nombre y Apellido</code></p></div>
+      <div class="paso"><div class="paso-n">5</div><p>En el cuerpo del correo escrib&iacute; una o dos l&iacute;neas: hola, el nombre completo, y a qu&eacute; corresponde el archivo.</p></div>
+      <div class="paso"><div class="paso-n">6</div><p>Hac&eacute; clic en el clip (&#128206;) para adjuntar el archivo. Busc&aacute; el archivo <code>TP_Word_APELLIDO.docx</code> que guardaste antes.</p></div>
+      <div class="paso"><div class="paso-n">7</div><p>Verific&aacute; que el adjunto aparezca correctamente y hac&eacute; clic en <strong>"Enviar"</strong>.</p></div>
+      <div class="paso"><div class="paso-n paso-n gr">!</div><p><strong>Cerr&aacute; la sesi&oacute;n de Gmail</strong> antes de que el otro alumno inicie la suya. Men&uacute; del perfil (tu foto arriba a la derecha) &rarr; <strong>"Cerrar sesi&oacute;n"</strong>.</p></div>
+    </div>
+  </div>
+
+  <!-- MISIÓN 8 -->
+  <div class="mision">
+    <div class="mision-hdr">
+      <div class="mision-num">8</div>
+      <div class="mision-meta">
+        <div class="mision-tag">&#128290; Glosario &middot; &uacute;ltimos 5 min</div>
+        <div class="mision-tit">Completar el glosario en el cuaderno</div>
+      </div>
+    </div>
+    <div class="mision-body">
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+        Los dos completan esto en el cuaderno. No en la computadora.
+      </p>
+      <div class="paso"><div class="paso-n">1</div><p>En el glosario del cuaderno, anotá los 5 t&eacute;rminos nuevos de hoy (los encontr&aacute;s en la secci&oacute;n Glosario de esta gu&iacute;a m&aacute;s abajo).</p></div>
+      <div class="paso"><div class="paso-n">2</div><p>Complet&aacute; la tabla de atajos del cuaderno con los que usaron hoy.</p></div>
+      <div class="paso"><div class="paso-n">3</div><p>Anot&aacute; la respuesta a esta pregunta: <em>"&iquest;Cu&aacute;l es la diferencia entre guardar y guardar como?"</em></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ENTREGA ═══════════════════════════════════════════════ -->
+<section id="entrega">
+  <div class="s-eye">// Antes de levantarte de la silla</div>
+  <h2 class="s-h2">Entrega y cierre</h2>
+  <div class="divider"></div>
+
+  <div class="card card-gr">
+    <p style="font-size:15px;font-weight:700;margin-bottom:12px;">Verific&aacute; que hiciste todo esto antes de levantarte:</p>
+    <div class="chk-row"><input type="checkbox" id="ck1"><label for="ck1">El documento tiene el nombre correcto: <code>TP_Word_APELLIDO.docx</code></label></div>
+    <div class="chk-row"><input type="checkbox" id="ck2"><label for="ck2">El documento tiene las dos partes: la del primer Operador y la del segundo</label></div>
+    <div class="chk-row"><input type="checkbox" id="ck3"><label for="ck3">Hice <span class="atj">Ctrl + S</span> por &uacute;ltima vez</label></div>
+    <div class="chk-row"><input type="checkbox" id="ck4"><label for="ck4"><strong>Los dos</strong> enviamos el correo al profe con el archivo adjunto</label></div>
+    <div class="chk-row"><input type="checkbox" id="ck5"><label for="ck5"><strong>Los dos</strong> cerramos la sesi&oacute;n de Gmail</label></div>
+    <div class="chk-row"><input type="checkbox" id="ck6"><label for="ck6">Complet&eacute; los 5 t&eacute;rminos nuevos en el glosario del cuaderno</label></div>
+  </div>
+
+  <div class="alerta" style="margin-top:4px;">
+    <b>&#128683; No saques el pendrive, no apagues la computadora, no cierres el archivo</b> hasta que el profe confirme que recibi&oacute; los dos correos.
+  </div>
+</section>
+
+<!-- ═══ GLOSARIO ══════════════════════════════════════════════ -->
+<section id="glosario">
+  <div class="s-eye">// Para el cuaderno</div>
+  <h2 class="s-h2">Glosario &mdash; t&eacute;rminos de hoy</h2>
+  <div class="divider"></div>
+
+  <div class="card">
+    <div class="glos-item">
+      <div class="glos-term">Procesador de texto</div>
+      <div class="glos-def">Programa que permite escribir, editar y dar formato a documentos de texto. Los m&aacute;s comunes son Microsoft Word y LibreOffice Writer.</div>
+      <div class="glos-ej">Ej: Word, Writer, Google Docs.</div>
+    </div>
+    <div class="glos-item">
+      <div class="glos-term">Formato</div>
+      <div class="glos-def">El conjunto de caracter&iacute;sticas visuales de un texto: tipo de letra, tama&ntilde;o, color, negrita, cursiva, alineaci&oacute;n. No cambia el contenido, solo c&oacute;mo se ve.</div>
+      <div class="glos-ej">Ej: un t&iacute;tulo en negrita tama&ntilde;o 16 tiene distinto formato que el cuerpo en tama&ntilde;o 12.</div>
+    </div>
+    <div class="glos-item">
+      <div class="glos-term">Extensi&oacute;n de archivo</div>
+      <div class="glos-def">Las letras despu&eacute;s del punto en el nombre de un archivo. Indica qu&eacute; tipo de archivo es y qu&eacute; programa lo puede abrir.</div>
+      <div class="glos-ej">Ej: <code>.docx</code> = Word &nbsp;|&nbsp; <code>.pdf</code> = solo lectura &nbsp;|&nbsp; <code>.py</code> = c&oacute;digo Python</div>
+    </div>
+    <div class="glos-item">
+      <div class="glos-term">Guardar vs Guardar como</div>
+      <div class="glos-def"><strong>Guardar</strong> (<span class="atj">Ctrl+S</span>): actualiza el archivo que ya existe, en el mismo lugar y con el mismo nombre.<br>
+      <strong>Guardar como</strong>: crea un archivo nuevo, te permite elegir el nombre, la ubicaci&oacute;n y el formato. &Uacute;salo la primera vez o cuando quer&eacute;s hacer una copia.</div>
+      <div class="glos-ej">Regla: la primera vez usás "Guardar como". Despu&eacute;s, siempre "Guardar".</div>
+    </div>
+    <div class="glos-item">
+      <div class="glos-term">Adjunto (en un correo)</div>
+      <div class="glos-def">Archivo que se env&iacute;a junto con un correo electr&oacute;nico. El destinatario lo puede descargar y abrir en su computadora.</div>
+      <div class="glos-ej">Ej: enviaste el TP como adjunto &rarr; el profe lo descarga, lo abre en Word y lo corrige.</div>
+    </div>
+    <div class="glos-item" style="border-bottom:none;">
+      <div class="glos-term">Interlineado</div>
+      <div class="glos-def">El espacio entre las l&iacute;neas de un p&aacute;rrafo. A mayor interlineado, m&aacute;s f&aacute;cil de leer pero ocupa m&aacute;s espacio. El est&aacute;ndar para trabajos escolares es 1.5.</div>
+      <div class="glos-ej">Ej: este texto que est&aacute;s leyendo tiene interlineado 1.7.</div>
+    </div>
+  </div>
+
+  <div class="card card-bl" style="margin-top:14px;">
+    <p style="font-size:14px;font-weight:700;color:var(--bl2);margin-bottom:10px;">&#9875; Atajos que usamos hoy &mdash; cop&iacute;alos en el cuaderno</p>
+    <table class="tbl">
+      <thead><tr><th>Atajo</th><th>Qu&eacute; hace</th></tr></thead>
+      <tbody>
+        <tr><td><span class="atj">Ctrl + B</span></td><td><strong>B</strong>old &mdash; Negrita</td></tr>
+        <tr><td><span class="atj">Ctrl + I</span></td><td><strong>I</strong>talic &mdash; Cursiva</td></tr>
+        <tr><td><span class="atj">Ctrl + U</span></td><td><strong>U</strong>nderline &mdash; Subrayado</td></tr>
+        <tr><td><span class="atj">Ctrl + E</span></td><td>C<strong>e</strong>ntrar (en ingl&eacute;s: Center)</td></tr>
+        <tr><td><span class="atj">Ctrl + J</span></td><td><strong>J</strong>ustificar (texto alineado a ambos m&aacute;rgenes)</td></tr>
+        <tr><td><span class="atj">Ctrl + A</span></td><td>Seleccionar <strong>t</strong>odo (<strong>A</strong>ll)</td></tr>
+        <tr><td><span class="atj">Ctrl + S</span></td><td>Guardar (<strong>S</strong>ave)</td></tr>
+        <tr><td><span class="atj">Ctrl + Z</span></td><td>Deshacer (volver atr&aacute;s)</td></tr>
+        <tr><td><span class="atj">Ctrl + End</span></td><td>Ir al final del documento</td></tr>
+        <tr><td><span class="atj">Ctrl + Home</span></td><td>Ir al principio del documento</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Inform&aacute;tica Aplicada &middot; 2&deg; 2&deg; &middot;
+  <b>Escuela Industrial N&deg;9 "15 de Noviembre" &middot; El Calafate</b><br>
+  <b>Prof. Pablo Limardo &middot; Departamento ACPI &middot; Ciclo 2026</b>
+</footer>
+
+<script>
+
+var SECS=['roles','h1','recreo','h2','entrega','glosario'];
+function ir(id){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+window.addEventListener('scroll',function(){
+  for(var j=SECS.length-1;j>=0;j--){
+    var el=document.getElementById(SECS[j]);
+    if(el&&el.getBoundingClientRect().top<=110){
+      document.querySelectorAll('.nb').forEach(function(b){
+        b.classList.toggle('on',b.getAttribute('data-sec')===SECS[j]);
+      });break;
+    }
+  }
+});
+function toggleTheme(){
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(dark){document.documentElement.removeAttribute('data-theme');document.getElementById('themeBtn').textContent='\u263a Oscuro';localStorage.setItem('tWord22','light');}
+  else{document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='\u2600\ufe0f Claro';localStorage.setItem('tWord22','dark');}
+}
+if(localStorage.getItem('tWord22')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('themeBtn').textContent='\u2600\ufe0f Claro';}
+
+</script>
+</body>
+</html>
